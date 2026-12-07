@@ -71,6 +71,17 @@ function verifyOutput(out: string, shotFiles: string[]): void {
   console.log('verified: dossier.json ' + dossierBytes + ' bytes, ' + shotFiles.length + ' screenshots');
 }
 
+/* Empty the output directory without removing the directory itself: the
+   grader's /output is a mount point the program cannot remove, rename or
+   recreate, so clear only the entries inside it. /output starts empty, so
+   this is a no-op on the first run and a clean slate on the second. */
+function clearOutputDir(out: string): void {
+  mkdirSync(out, { recursive: true });
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
+}
+
 /* Empty the output directory, then hand the entry in. */
 function main(): void {
   const repoRoot = repositoryRoot();
@@ -86,8 +97,7 @@ function main(): void {
   if (!existsSync(shotsDir) || !statSync(shotsDir).isDirectory()) {
     throw new Error('screenshots/: no such directory in the repository');
   }
-  rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
+  clearOutputDir(out);
   const gameFiles = copyTree(gameDir, join(out, 'game'));
   const shotFiles = copyTree(shotsDir, join(out, 'screenshots'));
   const dossier = buildDossier(out, DOSSIER_CAPS);
