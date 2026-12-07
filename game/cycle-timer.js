@@ -27,6 +27,21 @@ function renderHud() {
     fill.setAttribute('y', String(windowTop + windowHeight - height));
     fill.setAttribute('height', String(height));
   }
+  /* The pink drives the scene, not just the fill: the drum glows, the shirt
+     tints pink with the water, and the pink pools on the wet floor. */
+  const glow = document.getElementById('pink-glow');
+  if (glow !== null) {
+    const g = Math.min(0.85, Math.max(0, (laundry.pink - 10) / 40) * 0.85);
+    glow.setAttribute('opacity', String(g));
+  }
+  const tint = document.getElementById('shirt-tint');
+  if (tint !== null) {
+    tint.setAttribute('opacity', String((laundry.pink / 100) * 0.7));
+  }
+  const reflection = document.getElementById('pink-reflection');
+  if (reflection !== null) {
+    reflection.setAttribute('opacity', String(Math.min(0.6, (laundry.pink / 100) * 1.2)));
+  }
   const bar = document.getElementById('cycle-bar-fill');
   if (bar !== null) {
     bar.style.width = Math.max(0, (laundry.timeLeft / CYCLE_SECONDS) * 100) + '%';

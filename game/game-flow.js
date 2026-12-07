@@ -127,6 +127,9 @@ function endGame(won, lineKey) {
   const title = document.getElementById('end-title');
   const detail = document.getElementById('end-detail');
   if (overlay !== null) overlay.style.display = 'flex';
+  /* On a win the rescued shirt lies out on the floor in front of Machine #3. */
+  const shirtOut = document.getElementById('shirt-out');
+  if (shirtOut !== null) shirtOut.style.display = won ? 'block' : 'none';
   if (title !== null) {
     title.textContent = won ? DIALOGUE_LINES.winTitle : DIALOGUE_LINES.loseTitle;
     title.classList.toggle('win', won);
@@ -153,6 +156,8 @@ function restartGame() {
   if (pod !== null) pod.style.display = 'none';
   const shirt = document.getElementById('shirt-in-machine');
   if (shirt !== null) shirt.style.display = 'block';
+  const shirtOut = document.getElementById('shirt-out');
+  if (shirtOut !== null) shirtOut.style.display = 'none';
   const door = document.getElementById('machine-door');
   if (door !== null) door.classList.remove('open');
   clearSelection();

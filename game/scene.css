@@ -25,6 +25,20 @@ html, body {
 
 #stage.holding-item { cursor: pointer; }
 
+/* 3 AM vignette: the room falls off to dark at the edges while the machines
+   stay lit. It sits above the painted scene and below the HUD. */
+#stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 480px;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse 900px 340px at 640px 210px, rgba(10,16,24,0) 55%, rgba(10,16,24,0.34) 100%);
+}
+
 #scene { position: absolute; left: 0; top: 0; display: block; }
 
 /* Machine #3's door ring: gold once the change machine unlocks it. */
