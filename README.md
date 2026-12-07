@@ -10,7 +10,7 @@ A complete, original point and click game for make.fun's **Make the best point a
 
 It is 3 AM in a 24-hour laundromat in Jakarta. Machine #3 ate your coin — and a stranger's red sock is turning everything pink. Rescue the white shirt before the cycle ends.
 
-- **One painted scene**: mint-green tile, fluorescent light, four washers, and a young guy in an ochre hoodie standing at the machines. All art is inline SVG drawn in code — no external images, no network requests.
+- **One painted scene**: mint-green tile, fluorescent light, four washers, and a young guy in an ochre hoodie standing at the machines — at 3 AM: a dark wall, a rain window with a pink neon OPEN, fluorescent tubes, a wet floor, and the pink itself glowing in the drum, tinting the shirt and pooling on the floor as it spreads. All art is inline SVG drawn in code — no external images, no network requests.
 - **Three hotspots that look usable**: Machine #3, the change machine, and the lost-sock box. Hover glows; the cursor label says what the click will do.
 - **One dialogue line** (and more as the story moves): the guy remembers what you did — the note in the sock box, the sock fished out, the pod fizzing.
 - **An inventory strip with two objects**: a Rp500 coin and a detergent pod, both clickable and usable.
